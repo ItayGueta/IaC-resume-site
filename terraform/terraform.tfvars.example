@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars for local runs (terraform.tfvars is gitignored).
+# Prefer setting CLOUDFLARE_API_TOKEN as an environment variable rather than in a file.
+
+cloudflare_account_id = "your-cloudflare-account-id"
+cloudflare_zone_id    = "your-cloudflare-zone-id"
+
+# Optional overrides (defaults shown):
+# project_name      = "resume-site"
+# production_branch = "master"
+# domain_name       = "itaygueta.com"
+# enable_www        = true

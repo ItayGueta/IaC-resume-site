@@ -77,30 +77,30 @@ eyebrow = "Infrastructure as Code"
 buzzEyebrow = "Full-Stack DevOps Synergy in Motion"
 title = "I built the site to deploy the site."
 buzzTitle = "I leveraged the site to synergize the site."
-problem = "Ein persönliche Seite ist mein Lebenstraum seit 2024, also reicht eine einfache Seite natürlich nicht. Das Setup musste auch die langweiligen Teile abdecken: DNS, Firewall-Regeln, Server-Hardening, TLS, nginx, Branch-basierte Deploys und einen Weg, Dinge zu reparieren, wenn etwas kaputt geht."
+problem = "v1 war ein komplettes DevOps-Showcase: DigitalOcean-Droplet, Terraform, Ansible, nginx, Certbot, Firewall-Regeln und Branch-Deploys per SSH. Mit dem Studium fehlte die Zeit, eine Linux-Maschine für einen statischen Lebenslauf zu pflegen — also hat v2 den Scope bewusst auf Cloudflare Pages mit Terraform reduziert. (Der komplette v1-Stack liegt weiterhin unter Tag v1-droplet-ansible.)"
 buzzProblem = "In einer Ära der digitalen Transformation benötigen Organisationen Cloud-native, Zero-Trust-Deployment-Pipelines, die Best-of-Breed-Infrastructure-as-Code-Methoden nutzen, um skalierbare, selbstheilende Web-Präsenz zu erreichen."
 repoLabel = "Zum Repository →"
 viewSource = "Zum Quellcode →"
 
 [caseStudy.decision1]
-label = "Terraform für die Server-Einzelteile"
-body = "Droplet, DNS und Firewall-Regeln leben in Code."
+label = "Erst der volle VPS-Stack (v1)"
+body = "DigitalOcean, Terraform, Ansible, nginx, Certbot und IP-gesichertes SSH — komplett archiviert unter Tag v1-droplet-ansible."
 
 [caseStudy.decision2]
-label = "Ansible für das Server-Setup"
-body = "Benutzer, Pakete, nginx, Hardening und Deploy-Pfade sind aufgeschrieben und wiederholbar."
+label = "Scope-Reduktion fürs Studium (v2)"
+body = "Umzug auf Cloudflare Pages, damit ein Umzug ins Ausland oder fehlende OS-Updates mich nicht mehr aussperren."
 
 [caseStudy.decision3]
-label = "Eine kleine VPS"
-body = "Ein 6-USD/Monat-Droplet reicht für den Job und hält das ganze Setup sichtbar."
+label = "Terraform verwaltet weiter die Infra"
+body = "Pages-Projekt, Custom Domains und geproxytes DNS leben als Code, mit R2-Remote-State und GitHub Actions."
 
 [caseStudy.decision4]
-label = "Produktion und Beta auf einer Maschine"
-body = "Zwei Web-Roots, ein nginx-Setup, ein Zertifikatspfad — simple as."
+label = "Automatische Branch-Previews"
+body = "Jeder Branch und PR bekommt eine eigene pages.dev-Vorschau — ohne zweiten Web-Root oder manuelle Beta-Config."
 
 [caseStudy.decision5]
-label = "GitHub Actions für Deploys"
-body = "Main geht auf Produktion. Andere Branches gehen auf Beta. Manueller Deploy ist da, wenn die Pipeline einen Schubs braucht."
+label = "GitHub Actions + Wrangler"
+body = "Ein Hugo-Build, direkter Upload auf Cloudflare Edge, 0 USD/Monat und keine SSH-Keys mehr."
 
 # CV section
 [cv]

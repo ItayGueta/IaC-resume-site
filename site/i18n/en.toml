@@ -77,30 +77,30 @@ eyebrow = "Infrastructure as Code"
 buzzEyebrow = "Full-Stack DevOps Synergy in Motion"
 title = "I built the site to deploy the site."
 buzzTitle = "I leveraged the site to synergize the site."
-problem = "A personal site has been my lifelong dream since 2024, so naturally a simple site won't do. The setup had to cover the boring parts too: DNS, firewall rules, server hardening, TLS, nginx, branch-based deploys, and a way to recover when something breaks."
+problem = "v1 was a full DevOps showcase: DigitalOcean droplet, Terraform, Ansible, nginx, Certbot, firewall rules, and branch deploys over SSH. Once student life took over, maintaining a Linux box for a static resume stopped making sense — so v2 trimmed the scope to Cloudflare Pages managed by Terraform. (The full v1 stack still lives at tag v1-droplet-ansible.)"
 buzzProblem = "In an era of digital transformation, organizations require cloud-native, zero-trust deployment pipelines that leverage best-of-breed infrastructure-as-code methodologies to achieve scalable, self-healing web presence."
 repoLabel = "View the repo →"
 viewSource = "View source →"
 
 [caseStudy.decision1]
-label = "Terraform for the server pieces"
-body = "Droplet, DNS, and firewall rules live in code."
+label = "Built the full VPS stack first (v1)"
+body = "DigitalOcean, Terraform, Ansible, nginx, Certbot, and IP-allowlisted SSH — all preserved at tag v1-droplet-ansible."
 
 [caseStudy.decision2]
-label = "Ansible for server setup"
-body = "Users, packages, nginx, hardening, and deploy paths are written down and repeatable."
+label = "Scoped down for student time (v2)"
+body = "Migrated to Cloudflare Pages so moving countries or skipping OS updates stops locking me out of my own resume."
 
 [caseStudy.decision3]
-label = "One small VPS"
-body = "A 6 USD/month droplet is enough for the job, and it keeps the whole setup visible."
+label = "Terraform still owns the infra"
+body = "Pages project, custom domains, and proxied DNS live in code, backed by Cloudflare R2 state and GitHub Actions."
 
 [caseStudy.decision4]
-label = "Production and beta on one box"
-body = "Two web roots, one nginx setup, one certificate path, simple as."
+label = "Automatic branch previews"
+body = "Every branch and PR gets its own pages.dev preview URL — no second web root or manual beta nginx block required."
 
 [caseStudy.decision5]
-label = "GitHub Actions for deploys"
-body = "Main goes to production. Other branches go to beta. Manual deploy is there for when the pipeline needs a nudge."
+label = "GitHub Actions + Wrangler"
+body = "Single Hugo build, direct upload to Cloudflare edge, $0/month, and no SSH keys to lose."
 
 # CV section
 [cv]

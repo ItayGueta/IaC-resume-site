@@ -1,63 +1,56 @@
 # IaC-resume-site
 
-This is my personal resume site, plus the infrastructure behind it.
+This is my personal resume site ([itaygueta.com](https://itaygueta.com)), plus the infrastructure behind it.
 
-I built it as a real project instead of a slide deck: [Hugo](https://gohugo.io/) for the site, [Terraform](https://www.terraform.io/) for infrastructure, [Ansible](https://www.ansible.com/) for server setup, and GitHub Actions for deployment.
+It is built with [Hugo](https://gohugo.io/), provisioned with [Terraform](https://www.terraform.io/) on [Cloudflare Pages](https://pages.cloudflare.com/) (with remote state in Cloudflare R2), and deployed automatically via GitHub Actions and Wrangler.
 
-It runs on a DigitalOcean droplet, fronted by [Cloudflare](https://www.cloudflare.com/), with TLS from Let's Encrypt.
+## Evolution: v1 → v2 (Scope Change)
+
+- **v1 (`v1-droplet-ansible` tag):** Originally built as a full VPS DevOps showcase — a DigitalOcean Ubuntu droplet provisioned with Terraform, hardened and configured with Ansible (Nginx, UFW, Certbot TLS, IP-allowlisted SSH, `deploy` user), and deployed over `rsync`. The complete v1 setup is preserved at the [`v1-droplet-ansible`](https://github.com/ItayGueta/IaC-resume-site/tree/v1-droplet-ansible) tag.
+- **v2 (current):** After starting my studies, maintaining a Linux VPS, OS updates, and IP-allowlisted firewalls for a static resume site wasn't worth the ongoing time or monthly droplet bill. I intentionally scoped the hosting layer down to **Cloudflare Pages** while keeping **Terraform** and **GitHub Actions** in charge of infrastructure and deployments.
 
 ## Features
 
-- **Infrastructure as code:** Full infra + configuration flow in Terraform and Ansible.
-- **Locked-down SSH:** Root/password SSH disabled, deploy user only, firewall limited to required ports.
-- **Automated deploys:** GitHub Actions builds and ships site updates to the server.
-- **Branch testing on beta:** non-`master` branch deploys go to `beta.itaygueta.com`.
-- **TLS by default:** HTTPS via Let's Encrypt (managed through Ansible/Certbot).
-- **Cloudflare in front:** DNS and edge protection.
+- **Infrastructure as code:** Cloudflare Pages project, custom domains (`itaygueta.com` and `www`), and proxied DNS managed in Terraform with Cloudflare R2 remote state.
+- **Zero-server hosting:** Global edge CDN, automatic TLS, and $0/month runtime with no OS patching or SSH lockouts.
+- **Automated CI/CD:** GitHub Actions builds the Hugo site once and publishes directly to Cloudflare Pages via `cloudflare/wrangler-action`.
+- **Automatic branch previews:** Non-`master` branches and PRs deploy to isolated `*.pages.dev` preview URLs automatically.
+- **Automated Terraform pipeline:** Pull requests run `fmt`, `validate`, and `plan`; merges to `master` apply changes automatically.
 
 ## Stack
 
-- **Infrastructure as Code:** Terraform, Ansible
-- **Hosting:** DigitalOcean Droplet
-- **DNS / CDN / SSL:** Cloudflare, Let's Encrypt
-- **Static Site Generator:** Hugo
-- **Languages:** HCL (Terraform), YAML (Ansible), HTML, Markdown
+- **Infrastructure as Code:** Terraform (`cloudflare/cloudflare` `~> 4.0`, R2 S3 backend with lockfile)
+- **Hosting / DNS / CDN / TLS:** Cloudflare Pages + Cloudflare DNS
+- **CI/CD:** GitHub Actions + Wrangler Direct Upload
+- **Static Site Generator:** Hugo Extended (`0.148.2`)
 
 ## Project Structure
 
-- `terraform/` — Infrastructure code for DigitalOcean, Cloudflare, and firewall setup.
-- `ansible/` — Playbooks and inventory for server hardening, user setup, and deployment.
-- `site/` — Hugo project (themes, content, and static assets).
-- `.github/workflows/` — GitHub Actions deployment pipeline.
-
-## Why this exists
-
-I wanted one project that reflects how I actually work: ship small, automate boring stuff, and keep infra readable.
-
-This repo is not meant to be a plug-and-play template, but you can still reuse ideas from it.
+- `terraform/` — Cloudflare Pages project, custom domains, proxied CNAME records, and R2 remote backend config.
+- `site/` — Hugo project (content, EN/DE i18n, custom layouts/CSS/JS, CV PDF, and Ananke theme).
+- `.github/workflows/main.yml` — Hugo build and Wrangler Direct Upload deploy workflow.
+- `.github/workflows/terraform.yml` — Terraform format, validate, plan, and apply workflow.
 
 ## Continuous Deployment
 
-Automated deployment is handled by GitHub Actions. On site changes, CI builds the Hugo site and deploys it to the server using SSH + rsync.  
-_Note: The workflow is included for reference and is not intended for general use without custom configuration and secrets._
+- **Site deploys (`.github/workflows/main.yml`):**
+  - `master` → production (`https://itaygueta.com/`)
+  - Other branches / PRs → Cloudflare Pages preview (`https://<branch>.resume-site.pages.dev/`)
+- **Infra changes (`.github/workflows/terraform.yml`):**
+  - PRs touching `terraform/**` → `terraform plan`
+  - Pushes to `master` (or manual dispatch) → `terraform apply`
 
-Deployment targets:
-- `master` -> `itaygueta.com` (`/var/www/resume-site/`)
-- non-`master` branches -> `beta.itaygueta.com` (`/var/www/resume-site-beta/`)
-
-## Security Summary
-
-- **SSH:** Access is allowlisted (home IP + CI ranges if enabled).
-- **Server:** Root login and password SSH are disabled.
-- **Web:** HTTPS via Let's Encrypt and Cloudflare.
-
-## Contributing
-
-This is a personal project, so I am not accepting external contributions right now. If you have feedback, feel free to open an issue.
+Required GitHub Actions secrets:
+- `CLOUDFLARE_API_TOKEN` — Cloudflare Pages: Edit (used by Wrangler)
+- `TF_CLOUDFLARE_API_TOKEN` — Cloudflare Pages: Edit + Zone DNS: Edit (used by Terraform)
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID
+- `CLOUDFLARE_ZONE_ID` — Cloudflare zone ID for `itaygueta.com`
+- `R2_STATE_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` — Cloudflare R2 remote state bucket and credentials
 
 ## License
 
-See `LICENSE`.
+See [LICENSE](LICENSE).
+
 ## Author
 
 [Itay Gueta](https://itaygueta.com)  
@@ -66,6 +59,4 @@ See `LICENSE`.
 ## Credits
 
 This site uses the [Ananke theme](https://github.com/theNewDynamic/gohugo-theme-ananke) for Hugo, © theNewDynamic, licensed under the [MIT License](https://github.com/theNewDynamic/gohugo-theme-ananke/blob/master/LICENSE).  
-The theme’s LICENSE file is retained in the project as required.
-
----
+The theme's LICENSE file is retained in the project as required.

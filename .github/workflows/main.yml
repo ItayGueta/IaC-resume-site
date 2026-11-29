@@ -10,52 +10,36 @@ on:
         type: choice
         options:
           - auto
-          - beta
+          - preview
           - production
   push:
     paths:
       - "site/config.toml"
       - "site/content/**"
+      - "site/i18n/**"
       - "site/layouts/**"
       - "site/static/**"
-      - "ansible/**"
-      - "terraform/**"
       - ".github/workflows/main.yml"
   pull_request:
     paths:
       - "site/config.toml"
       - "site/content/**"
+      - "site/i18n/**"
       - "site/layouts/**"
       - "site/static/**"
-      - "ansible/**"
-      - "terraform/**"
       - ".github/workflows/main.yml"
 
 concurrency:
   group: resume-site-deploy-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  deployments: write
+
 jobs:
-  validate_site:
+  build_and_deploy:
     runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "0.148.2"
-          extended: true
-
-      - name: Build site
-        run: hugo --minify -s site
-
-  deploy_site:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    needs: validate_site
-    runs-on: ubuntu-latest
-    environment: ${{ (github.event_name == 'workflow_dispatch' && inputs.deploy_target == 'production') && 'production' || (github.event_name == 'workflow_dispatch' && inputs.deploy_target == 'beta') && 'beta' || github.ref_name == 'master' && 'production' || 'beta' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -73,26 +57,30 @@ jobs:
             target="${{ inputs.deploy_target }}"
           fi
 
-          if [ "$target" = "production" ] || { [ "$target" = "auto" ] && [ "${GITHUB_REF_NAME}" = "master" ]; }; then
-            echo "DEPLOY_PATH=/var/www/resume-site/" >> "$GITHUB_ENV"
+          branch_name="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+
+          if [ "$target" = "production" ] || { [ "$target" = "auto" ] && [ "${{ github.event_name }}" != "pull_request" ] && [ "$branch_name" = "master" ]; }; then
             echo "HUGO_BASE_URL=https://itaygueta.com/" >> "$GITHUB_ENV"
+            echo "DEPLOY_BRANCH=master" >> "$GITHUB_ENV"
+            echo "IS_PRODUCTION=true" >> "$GITHUB_ENV"
           else
-            echo "DEPLOY_PATH=/var/www/resume-site-beta/" >> "$GITHUB_ENV"
-            echo "HUGO_BASE_URL=https://beta.itaygueta.com/" >> "$GITHUB_ENV"
+            echo "HUGO_BASE_URL=/" >> "$GITHUB_ENV"
+            echo "DEPLOY_BRANCH=$branch_name" >> "$GITHUB_ENV"
+            echo "IS_PRODUCTION=false" >> "$GITHUB_ENV"
           fi
 
       - name: Build site
         run: hugo --minify -s site --baseURL "$HUGO_BASE_URL"
 
-      - name: Rsync to server
-        uses: burnett01/rsync-deployments@7.0.2
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        uses: cloudflare/wrangler-action@v3
         with:
-          switches: -avz --delete --rsync-path="sudo rsync"
-          path: site/public/
-          remote_host: ${{ secrets.DEPLOY_HOST }}
-          remote_user: deploy
-          remote_key: ${{ secrets.DEPLOY_SSH_KEY }}
-          remote_path: ${{ env.DEPLOY_PATH }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site/public --project-name=resume-site --branch=${{ env.DEPLOY_BRANCH }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Smoke check deployed site
-        run: curl --retry 5 --retry-delay 2 --retry-connrefused -fI "$HUGO_BASE_URL"
+      - name: Smoke check production site
+        if: env.IS_PRODUCTION == 'true'
+        run: curl --retry 5 --retry-delay 2 --retry-connrefused -fI https://itaygueta.com/
