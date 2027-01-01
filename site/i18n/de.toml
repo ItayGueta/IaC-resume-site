@@ -46,7 +46,7 @@ tagline = "\"It works\" is not enough."
 buzzTagline = "Zero-Touch, selbstheilende Infrastruktur auf Basis von IaC-Best-Practices."
 summary = "CI/CD, Linux-Dienste, Docker, Kubernetes, IaC, Hardening, Monitoring und die Arbeit, die Software außerhalb einer glücklichen Maschine reproduzierbar macht."
 buzzSummary = "Resiliente, auto-skalierende Cloud-Infrastruktur durch deklarative Konfiguration und Continuous-Delivery-Pipelines orchestrieren."
-detail = "Ich arbeite an Build-Umgebungen, Deployment-Pfaden, Service-Konfiguration und dem operativen Durcheinander drumherum. In meinen eigenen Projekten nutze ich Terraform, Ansible, Docker, GitHub Actions, Linux-Server, Monitoring und ein kubeadm-Homelab. Build-Systeme, Dienste, Berechtigungen, Netzwerke, Deploy-Skripte — du nennst es, ich habe es wahrscheinlich irgendwann kaputt gemacht und dann einfacher zu debuggen oder wieder aufzubauen gemacht."
+detail = "Ich arbeite an Build-Umgebungen, Deployment-Pfaden, Service-Konfiguration und dem operativen Durcheinander drumherum. In meinen eigenen Projekten nutze ich Terraform, Ansible, Docker, GitHub Actions, Linux-Server, Monitoring und ein kubeadm-Homelab. Build-Systeme, Dienste, Berechtigungen, Netzwerke, Deploy-Skripte: du nennst es, ich habe es wahrscheinlich irgendwann kaputt gemacht und dann einfacher zu debuggen oder wieder aufzubauen gemacht."
 buzzDetail = "Implementierung einer umfassenden GitOps-Strategie mit immutablen Infrastruktur-Patterns, Zero-Downtime-Deployments und automatisierten Rollback-Fähigkeiten über Multi-Cloud-Umgebungen hinweg."
 
 # Domain: AI Engineering
@@ -77,14 +77,14 @@ eyebrow = "Infrastructure as Code"
 buzzEyebrow = "Full-Stack DevOps Synergy in Motion"
 title = "I built the site to deploy the site."
 buzzTitle = "I leveraged the site to synergize the site."
-problem = "v1 war ein komplettes DevOps-Showcase: DigitalOcean-Droplet, Terraform, Ansible, nginx, Certbot, Firewall-Regeln und Branch-Deploys per SSH. Mit dem Studium fehlte die Zeit, eine Linux-Maschine für einen statischen Lebenslauf zu pflegen — also hat v2 den Scope bewusst auf Cloudflare Pages mit Terraform reduziert. (Der komplette v1-Stack liegt weiterhin unter Tag v1-droplet-ansible.)"
+problem = "v1 war ein komplettes DevOps-Showcase: DigitalOcean-Droplet, Terraform, Ansible, nginx, Certbot, Firewall-Regeln und Branch-Deploys per SSH. Mit dem Studium fehlte die Zeit, eine Linux-Maschine für einen statischen Lebenslauf zu pflegen, also hat v2 den Scope bewusst auf Cloudflare Pages mit Terraform reduziert. (Der komplette v1-Stack liegt weiterhin unter Tag v1-droplet-ansible.)"
 buzzProblem = "In einer Ära der digitalen Transformation benötigen Organisationen Cloud-native, Zero-Trust-Deployment-Pipelines, die Best-of-Breed-Infrastructure-as-Code-Methoden nutzen, um skalierbare, selbstheilende Web-Präsenz zu erreichen."
 repoLabel = "Zum Repository →"
 viewSource = "Zum Quellcode →"
 
 [caseStudy.decision1]
 label = "Erst der volle VPS-Stack (v1)"
-body = "DigitalOcean, Terraform, Ansible, nginx, Certbot und IP-gesichertes SSH — komplett archiviert unter Tag v1-droplet-ansible."
+body = "DigitalOcean, Terraform, Ansible, nginx, Certbot und IP-gesichertes SSH, komplett archiviert unter Tag v1-droplet-ansible."
 
 [caseStudy.decision2]
 label = "Scope-Reduktion fürs Studium (v2)"
@@ -96,11 +96,32 @@ body = "Pages-Projekt, Custom Domains und geproxytes DNS leben als Code, mit R2-
 
 [caseStudy.decision4]
 label = "Automatische Branch-Previews"
-body = "Jeder Branch und PR bekommt eine eigene pages.dev-Vorschau — ohne zweiten Web-Root oder manuelle Beta-Config."
+body = "Jeder Branch und PR bekommt eine eigene pages.dev-Vorschau, ohne zweiten Web-Root oder manuelle Beta-Config."
 
 [caseStudy.decision5]
 label = "GitHub Actions + Wrangler"
 body = "Ein Hugo-Build, direkter Upload auf Cloudflare Edge, 0 USD/Monat und keine SSH-Keys mehr."
+
+# Pipeline diagram stages
+[pipeline.stage1]
+label = "Terraform"
+desc = "Pages, Domains, DNS, R2-State. Ein Apply."
+
+[pipeline.stage2]
+label = "Hugo"
+desc = "Markdown rein, HTML raus. Ganz einfach."
+
+[pipeline.stage3]
+label = "GitHub Actions"
+desc = "Baut einmal. Keine SSH-Keys zum Verlieren."
+
+[pipeline.stage4]
+label = "Wrangler"
+desc = "Direkter Upload aufs Edge + Branch-Previews."
+
+[pipeline.stage5]
+label = "Cloudflare"
+desc = "Globales CDN, 0 $/Monat. Wenn du das liest, klappt es."
 
 # CV section
 [cv]

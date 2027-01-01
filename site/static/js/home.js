@@ -1,5 +1,5 @@
 /* ========================================================================
-   Typewriter — hero headline
+   Typewriter: hero headline
    ======================================================================== */
 
 (function () {
@@ -88,7 +88,7 @@
 })();
 
 /* ========================================================================
-   Scroll Reveals — Intersection Observer
+   Scroll Reveals: Intersection Observer
    ======================================================================== */
 
 (function () {
@@ -112,7 +112,7 @@
 })();
 
 /* ========================================================================
-   3D Tilt — competency cards
+   3D Tilt: competency cards
    ======================================================================== */
 
 (function () {
@@ -239,12 +239,12 @@
   var BUZZ_KEY = 'buzzword-mode';
   var buzzActive = localStorage.getItem(BUZZ_KEY) === 'true';
 
-  // Buzzword typewriter phrases — read from hero element data attributes
+  // Buzzword typewriter phrases: read from hero element data attributes
   var typewriterEl = document.getElementById('hero-typewriter');
   var realPhrases = (typewriterEl && typewriterEl.getAttribute('data-phrases') || 'Orchestration.|Cost Optimization.|Development.|Design.|Automation.|Engineering.').split('|');
   var buzzPhrases = (typewriterEl && typewriterEl.getAttribute('data-buzz-phrases') || 'Synergy.|Right-Sizing.|Digital Transformation.|Ideation.|Disruption.|Bar Mitzvahs.').split('|');
 
-  // All elements with data-buzz — store originals before any swap
+  // All elements with data-buzz: store originals before any swap
   var buzzEls = document.querySelectorAll('[data-buzz]');
   var originals = [];
   buzzEls.forEach(function (el) {
@@ -257,7 +257,7 @@
 
   // Hook into the typewriter: the typewriter reads `phrases` from its closure.
   // We expose a setter by patching the phrases array reference.
-  // The typewriter IIFE captures `phrases` as a local — we need a bridge.
+  // The typewriter IIFE captures `phrases` as a local: we need a bridge.
   // Instead, we re-read the phrase on each type cycle from a getter.
   // Simplest: store a reference the typewriter can poll.
   window.__buzzwordPhrases = buzzActive ? buzzPhrases : realPhrases;
@@ -312,7 +312,7 @@
 })();
 
 /* ========================================================================
-   Domain cards — expanding card row (flex transition)
+   Domain cards: expanding card row (flex transition)
    ======================================================================== */
 
 (function () {
@@ -419,7 +419,7 @@
 })();
 
 /* ========================================================================
-   Dark mode toggle — manual, localStorage persistence
+   Dark mode toggle: manual, localStorage persistence
    ======================================================================== */
 
 (function () {

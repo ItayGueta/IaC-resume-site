@@ -77,14 +77,14 @@ eyebrow = "Infrastructure as Code"
 buzzEyebrow = "Full-Stack DevOps Synergy in Motion"
 title = "I built the site to deploy the site."
 buzzTitle = "I leveraged the site to synergize the site."
-problem = "v1 was a full DevOps showcase: DigitalOcean droplet, Terraform, Ansible, nginx, Certbot, firewall rules, and branch deploys over SSH. Once student life took over, maintaining a Linux box for a static resume stopped making sense — so v2 trimmed the scope to Cloudflare Pages managed by Terraform. (The full v1 stack still lives at tag v1-droplet-ansible.)"
+problem = "v1 was a full DevOps showcase: DigitalOcean droplet, Terraform, Ansible, nginx, Certbot, firewall rules, and branch deploys over SSH. Once student life took over, maintaining a Linux box for a static resume stopped making sense, so v2 trimmed the scope to Cloudflare Pages managed by Terraform. (The full v1 stack still lives at tag v1-droplet-ansible.)"
 buzzProblem = "In an era of digital transformation, organizations require cloud-native, zero-trust deployment pipelines that leverage best-of-breed infrastructure-as-code methodologies to achieve scalable, self-healing web presence."
 repoLabel = "View the repo →"
 viewSource = "View source →"
 
 [caseStudy.decision1]
 label = "Built the full VPS stack first (v1)"
-body = "DigitalOcean, Terraform, Ansible, nginx, Certbot, and IP-allowlisted SSH — all preserved at tag v1-droplet-ansible."
+body = "DigitalOcean, Terraform, Ansible, nginx, Certbot, and IP-allowlisted SSH, all preserved at tag v1-droplet-ansible."
 
 [caseStudy.decision2]
 label = "Scoped down for student time (v2)"
@@ -96,11 +96,32 @@ body = "Pages project, custom domains, and proxied DNS live in code, backed by C
 
 [caseStudy.decision4]
 label = "Automatic branch previews"
-body = "Every branch and PR gets its own pages.dev preview URL — no second web root or manual beta nginx block required."
+body = "Every branch and PR gets its own pages.dev preview URL, with no second web root or manual beta nginx block required."
 
 [caseStudy.decision5]
 label = "GitHub Actions + Wrangler"
 body = "Single Hugo build, direct upload to Cloudflare edge, $0/month, and no SSH keys to lose."
+
+# Pipeline diagram stages
+[pipeline.stage1]
+label = "Terraform"
+desc = "Pages, domains, DNS, R2 state. One apply."
+
+[pipeline.stage2]
+label = "Hugo"
+desc = "Markdown in, HTML out. Simple as."
+
+[pipeline.stage3]
+label = "GitHub Actions"
+desc = "Builds once. No SSH keys to lose."
+
+[pipeline.stage4]
+label = "Wrangler"
+desc = "Direct upload to edge + branch previews."
+
+[pipeline.stage5]
+label = "Cloudflare"
+desc = "Global CDN, $0/mo. If you can read this, it works."
 
 # CV section
 [cv]

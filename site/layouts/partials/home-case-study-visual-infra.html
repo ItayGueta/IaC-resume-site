@@ -1,10 +1,10 @@
 <div class="pipeline" aria-label="Deployment pipeline">
   {{ $stages := collections.Slice
-    (dict "label" "Terraform"      "desc" "Pages, domains, DNS, R2 state. One apply.")
-    (dict "label" "Hugo"           "desc" "Markdown in, HTML out. Simple as.")
-    (dict "label" "GitHub Actions" "desc" "Builds once. No SSH keys to lose.")
-    (dict "label" "Wrangler"       "desc" "Direct upload to edge + branch previews.")
-    (dict "label" "Cloudflare"     "desc" "Global CDN, $0/mo. If you can read this, it works.")
+    (dict "label" (i18n "pipeline.stage1.label") "desc" (i18n "pipeline.stage1.desc"))
+    (dict "label" (i18n "pipeline.stage2.label") "desc" (i18n "pipeline.stage2.desc"))
+    (dict "label" (i18n "pipeline.stage3.label") "desc" (i18n "pipeline.stage3.desc"))
+    (dict "label" (i18n "pipeline.stage4.label") "desc" (i18n "pipeline.stage4.desc"))
+    (dict "label" (i18n "pipeline.stage5.label") "desc" (i18n "pipeline.stage5.desc"))
   }}
   <div class="pipeline__track">
     <svg class="pipeline__svg" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">

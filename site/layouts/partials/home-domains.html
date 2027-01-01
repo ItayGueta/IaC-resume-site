@@ -10,13 +10,13 @@
     }}
     {{ range $i, $card := $cards }}
     <div class="domain-card domain-card--{{ $card.scheme }} reveal" data-domain="{{ $card.domain }}">
-      {{/* Compact view — always visible when not expanded */}}
+      {{/* Compact view: always visible when not expanded */}}
       <div class="domain-card__compact">
         <h3 class="domain-card__title" data-buzz="{{ i18n (printf "domains.%s.buzzTitle" $card.domain) }}">{{ i18n (printf "domains.%s.title" $card.domain) }}</h3>
         <p class="domain-card__tagline" data-buzz="{{ i18n (printf "domains.%s.buzzTagline" $card.domain) }}">{{ i18n (printf "domains.%s.tagline" $card.domain) }}</p>
       </div>
 
-      {{/* Expanded detail — visible only when this card is expanded */}}
+      {{/* Expanded detail: visible only when this card is expanded */}}
       <div class="domain-card__detail">
         <h2 class="domain-card__detail-title" data-buzz="{{ i18n (printf "domains.%s.buzzTitle" $card.domain) }}">{{ i18n (printf "domains.%s.title" $card.domain) }}</h2>
         <p class="domain-card__detail-summary" data-buzz="{{ i18n (printf "domains.%s.buzzSummary" $card.domain) }}">{{ i18n (printf "domains.%s.summary" $card.domain) }}</p>

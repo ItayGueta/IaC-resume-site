@@ -24,7 +24,7 @@
   --focus-ring: 0 0 0 3px rgba(37, 86, 216, 0.4);
   /* font */
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  /* common rgba patterns — flip these in dark mode */
+  /* common rgba patterns: flip these in dark mode */
   --rule-subtle: rgba(0, 0, 0, 0.06);
   --rule-mild: rgba(0, 0, 0, 0.08);
   --rule-strong: rgba(0, 0, 0, 0.12);
@@ -70,7 +70,7 @@ body.avenir.bg-near-white {
 }
 
 /* ========================================================================
-   Transparent nav — floats over hero
+   Transparent nav: floats over hero
    ======================================================================== */
 
 .home-nav {
@@ -380,7 +380,7 @@ body.avenir.bg-near-white {
 }
 
 /* ========================================================================
-   Domains Section — expanding card row
+   Domains Section: expanding card row
    ======================================================================== */
 
 .domains-section {
@@ -500,7 +500,7 @@ body.avenir.bg-near-white {
   margin: 0 0 1.25rem;
 }
 
-/* ---- Chips: plain mono text, no pills — intentionally not a tag cloud ---- */
+/* ---- Chips: plain mono text, no pills: intentionally not a tag cloud ---- */
 .domain-card__chips {
   display: flex;
   flex-wrap: wrap;
@@ -668,7 +668,7 @@ body.avenir.bg-near-white {
 .domain-card--dark .domain-card__close:hover {
   background: rgba(18, 25, 24, 0.9);
 }
-/* Dark card expanded — keep border subtle */
+/* Dark card expanded: keep border subtle */
 .domain-card--dark.expanded:hover {
   border-color: rgba(255, 255, 255, 0.1);
 }
@@ -702,7 +702,7 @@ body.avenir.bg-near-white {
 .domain-card--accent .domain-card__close:hover {
   background: rgba(255, 255, 255, 0.65);
 }
-/* Accent card expanded — keep border subtle */
+/* Accent card expanded: keep border subtle */
 .domain-card--accent.expanded:hover {
   border-color: rgba(18, 25, 24, 0.15);
 }
@@ -755,7 +755,7 @@ body.avenir.bg-near-white {
     display: flex;
     flex-direction: column;
   }
-  /* Collapsed: thin horizontal strip — same role as desktop 52px vertical strips */
+  /* Collapsed: thin horizontal strip: same role as desktop 52px vertical strips */
   .domain-card.collapsed {
     flex: 0 0 44px;
     width: 100%;
@@ -779,7 +779,7 @@ body.avenir.bg-near-white {
 
 
 /* ========================================================================
-   Case Study Sections — alternating visual + body layout
+   Case Study Sections: alternating visual + body layout
    ======================================================================== */
 
 .case-study {
@@ -887,7 +887,7 @@ body.avenir.bg-near-white {
   text-decoration: none;
 }
 
-/* Alternating layout — right variant flips visual/body order */
+/* Alternating layout: right variant flips visual/body order */
 .case-study--right .case-study__container {
   flex-direction: row-reverse;
 }
@@ -938,7 +938,7 @@ body.avenir.bg-near-white {
   color: var(--text-dim);
 }
 
-/* Legacy — remove standalone pipeline section styles, superseded by case study */
+/* Legacy: remove standalone pipeline section styles, superseded by case study */
 .pipeline-section {
   display: none;
 }
@@ -1019,7 +1019,7 @@ a:hover {
 }
 
 /* ========================================================================
-   Ananke overrides — make header/theme elements fit dark theme
+   Ananke overrides: make header/theme elements fit dark theme
    ======================================================================== */
 
 /* If the Ananke header shows, keep it dark */
@@ -1039,7 +1039,7 @@ a:hover {
 }
 
 /* ========================================================================
-   Utility — keep existing buttons and interactive bits
+   Utility: keep existing buttons and interactive bits
    ======================================================================== */
 
 .btn {
@@ -1058,7 +1058,7 @@ a:hover {
   transform: scale(1.03);
 }
 
-/* Language toggle — keep exactly as it was */
+/* Language toggle: keep exactly as it was */
 .theme-toggle {
   position: fixed;
   top: 1.5rem;
@@ -1363,7 +1363,7 @@ a:hover {
     opacity: 0.5;
   }
 
-  /* Keep reveals visible — don't make users wait for animations that won't play */
+  /* Keep reveals visible: don't make users wait for animations that won't play */
   .reveal {
     opacity: 1;
     transform: none;
@@ -1394,7 +1394,7 @@ a:focus:not(:focus-visible) {
 }
 
 /* ========================================================================
-   Dark Mode — manual toggle, no system coupling
+   Dark Mode: manual toggle, no system coupling
    ======================================================================== */
 
 [data-theme="dark"] {
@@ -1421,14 +1421,14 @@ a:focus:not(:focus-visible) {
   --accent-warm-glow: rgba(242, 112, 92, 0.18);
   --accent-warm-surface: rgba(242, 112, 92, 0.08);
 
-  /* Glass / nav — flip to white-based */
+  /* Glass / nav: flip to white-based */
   --glass-bg: rgba(255, 255, 255, 0.02);
   --glass-border: rgba(255, 255, 255, 0.05);
 
   /* Focus ring */
   --focus-ring: 0 0 0 3px rgba(135, 166, 255, 0.4);
 
-  /* Common rgba patterns — flipped for dark */
+  /* Common rgba patterns: flipped for dark */
   --rule-subtle: rgba(255, 255, 255, 0.06);
   --rule-mild: rgba(255, 255, 255, 0.08);
   --rule-strong: rgba(255, 255, 255, 0.12);
@@ -1448,7 +1448,7 @@ a:focus:not(:focus-visible) {
   /* Nav */
   --nav-logo: #f5f2eb;
 
-  /* Shadows — lighter on dark */
+  /* Shadows: lighter on dark */
   --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
@@ -1524,7 +1524,7 @@ a:focus:not(:focus-visible) {
   color: var(--accent-warm);
 }
 
-/* Domain card: muted (Infrastructure) — uses var(--bg-deep) already */
+/* Domain card: muted (Infrastructure): uses var(--bg-deep) already */
 [data-theme="dark"] .domain-card--muted {
   border-color: rgba(255, 255, 255, 0.08);
 }
@@ -1532,7 +1532,7 @@ a:focus:not(:focus-visible) {
   border-color: rgba(135, 166, 255, 0.35);
 }
 
-/* Domain card: dark (AI) — lifted surface to distinguish from dark bg */
+/* Domain card: dark (AI): lifted surface to distinguish from dark bg */
 [data-theme="dark"] .domain-card--dark {
   background: #1a2433;
   border-color: rgba(255, 255, 255, 0.08);
@@ -1559,7 +1559,7 @@ a:focus:not(:focus-visible) {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Domain card: accent (Design) — use dark-mode warm orange */
+/* Domain card: accent (Design): use dark-mode warm orange */
 [data-theme="dark"] .domain-card--accent {
   background: #f2705c;
   border-color: rgba(0, 0, 0, 0.15);
@@ -1654,7 +1654,7 @@ a:focus:not(:focus-visible) {
   color: var(--text-primary);
 }
 
-/* ---- Legacy theme-toggle — repurpose for language, keep on dark ---- */
+/* ---- Legacy theme-toggle: repurpose for language, keep on dark ---- */
 [data-theme="dark"] .theme-toggle {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }

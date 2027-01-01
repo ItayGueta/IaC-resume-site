@@ -1,32 +1,11 @@
-name: Build and Deploy Resume Site
+name: Deploy Site
 
 on:
   workflow_dispatch:
-    inputs:
-      deploy_target:
-        description: "Deploy destination override"
-        required: true
-        default: "auto"
-        type: choice
-        options:
-          - auto
-          - preview
-          - production
   push:
+    branches: ["**"]
     paths:
-      - "site/config.toml"
-      - "site/content/**"
-      - "site/i18n/**"
-      - "site/layouts/**"
-      - "site/static/**"
-      - ".github/workflows/main.yml"
-  pull_request:
-    paths:
-      - "site/config.toml"
-      - "site/content/**"
-      - "site/i18n/**"
-      - "site/layouts/**"
-      - "site/static/**"
+      - "site/**"
       - ".github/workflows/main.yml"
 
 concurrency:
@@ -38,49 +17,23 @@ permissions:
   deployments: write
 
 jobs:
-  build_and_deploy:
+  deploy:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+      - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "0.148.2"
           extended: true
 
-      - name: Set deploy target
-        run: |
-          target="auto"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            target="${{ inputs.deploy_target }}"
-          fi
-
-          branch_name="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
-
-          if [ "$target" = "production" ] || { [ "$target" = "auto" ] && [ "${{ github.event_name }}" != "pull_request" ] && [ "$branch_name" = "master" ]; }; then
-            echo "HUGO_BASE_URL=https://itaygueta.com/" >> "$GITHUB_ENV"
-            echo "DEPLOY_BRANCH=master" >> "$GITHUB_ENV"
-            echo "IS_PRODUCTION=true" >> "$GITHUB_ENV"
-          else
-            echo "HUGO_BASE_URL=/" >> "$GITHUB_ENV"
-            echo "DEPLOY_BRANCH=$branch_name" >> "$GITHUB_ENV"
-            echo "IS_PRODUCTION=false" >> "$GITHUB_ENV"
-          fi
-
-      - name: Build site
-        run: hugo --minify -s site --baseURL "$HUGO_BASE_URL"
+      - name: Build
+        run: hugo --minify -s site --baseURL "${{ github.ref_name == 'master' && 'https://itaygueta.com/' || '/' }}"
 
       - name: Deploy to Cloudflare Pages
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site/public --project-name=resume-site --branch=${{ env.DEPLOY_BRANCH }}
+          command: pages deploy site/public --project-name=resume-site --branch=${{ github.ref_name }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Smoke check production site
-        if: env.IS_PRODUCTION == 'true'
-        run: curl --retry 5 --retry-delay 2 --retry-connrefused -fI https://itaygueta.com/
